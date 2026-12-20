@@ -1,0 +1,8 @@
+{
+  "appId": "io.github.gruzzolo2.app",
+  "appName": "Gruzzolo 2.0",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0f6e53"
+  }
+}

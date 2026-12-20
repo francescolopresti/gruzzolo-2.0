@@ -1,0 +1,60 @@
+{
+  "name": "Gruzzolo 2.0 · Finanze personali",
+  "short_name": "Gruzzolo 2.0",
+  "description": "Entrate, uscite, budget, abbonamenti, investimenti e patrimonio, sincronizzati e cifrati.",
+  "id": "./?app=gruzzolo2",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f2",
+  "theme_color": "#0f6e53",
+  "lang": "it",
+  "orientation": "any",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuovo movimento",
+      "short_name": "Nuovo",
+      "url": "./?add=1#/movimenti",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Analisi",
+      "url": "./#/analisi",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
