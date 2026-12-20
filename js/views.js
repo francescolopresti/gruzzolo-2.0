@@ -442,7 +442,8 @@ function impostazioni(root) {
 function accountHtml() {
   const u = cloud.user;
   if (!u) return '';
-  const prov = u.providerData?.[0]?.providerId === 'google.com' ? 'Google' : 'Email e password';
+  const ids = (u.providerData || []).map(p => p.providerId);
+  const prov = ids.includes('google.com') && ids.includes('password') ? 'Google + password (anche per l’app Android)' : ids.includes('google.com') ? 'Google' : 'Email e password';
   return `<div class="auth-user" style="margin:0 0 12px">${u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" width="40" height="40" referrerpolicy="no-referrer">` : `<span class="av">${esc((u.displayName || u.email || '?')[0].toUpperCase())}</span>`}<div><b>${esc(u.displayName || u.email)}</b><span>${esc(u.email || '')} · ${prov}</span></div></div>`;
 }
 

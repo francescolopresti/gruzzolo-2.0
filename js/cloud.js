@@ -50,6 +50,16 @@ export async function registerEmail(name, email, pass) {
   fb.sendEmailVerification(c.user).catch(() => {});
 }
 export const resetPassword = email => fb.sendPasswordResetEmail(auth, email);
+
+// Chi entra con Google deve avere anche una password, per poter accedere dall'APK (dove Google non è disponibile)
+export const hasPassword = u => (u?.providerData || []).some(p => p.providerId === 'password');
+export const needsPassword = u => !!u && !hasPassword(u);
+export async function setPassword(pass) {
+  const u = auth.currentUser;
+  await fb.linkWithCredential(u, fb.EmailAuthProvider.credential(u.email, pass));
+  await fb.reload(u);
+  user = auth.currentUser;
+}
 export async function logout() { stopSync(); await fb.signOut(auth); }
 
 export function authError(e) {
@@ -68,6 +78,8 @@ export function authError(e) {
     'auth/unauthorized-domain': 'Questo indirizzo non è autorizzato nel progetto Firebase (Authentication → Settings → Authorized domains).',
     'auth/operation-not-allowed': 'Metodo di accesso non attivo nel progetto Firebase.',
     'auth/requires-recent-login': 'Per sicurezza, esci e rientra prima di questa operazione.',
+    'auth/provider-already-linked': 'Questo account ha già una password.',
+    'auth/credential-already-in-use': 'Questa email è già usata da un altro account.',
   };
   return m[e?.code] || e?.message || String(e);
 }

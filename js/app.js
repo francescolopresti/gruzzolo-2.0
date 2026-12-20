@@ -6,7 +6,7 @@ import { txForm } from './forms.js';
 import * as cloud from './cloud.js';
 import { destroyAll } from './charts.js';
 import { isFirebaseConfigured } from './firebase-config.js';
-import { showLogin, showPassScreen, hideAuth, showConfigMissing } from './auth-ui.js';
+import { showLogin, showPassScreen, showSetPassword, hideAuth, showConfigMissing } from './auth-ui.js';
 
 const view = document.getElementById('view');
 const routeName = () => { const r = location.hash.replace(/^#\/?/, '').split('?')[0]; return ROUTES[r] ? r : 'dashboard'; };
@@ -107,8 +107,9 @@ async function boot() {
   cloud.onAuth(() => location.reload()); // login/logout → riparto puliti
   if (!u) { showLogin(); return; }
   load(u.uid);
-  if (!cloud.getPass()) showPassScreen(startApp);
-  else startApp();
+  const afterPassword = () => { if (!cloud.getPass()) showPassScreen(startApp); else startApp(); };
+  if (cloud.needsPassword(u)) showSetPassword(afterPassword);
+  else afterPassword();
 }
 boot();
 
