@@ -1,5 +1,5 @@
 // Service worker: l'app funziona anche offline. Cambia VERSION a ogni rilascio.
-const VERSION = 'gruzzolo2-v1';
+const VERSION = 'gruzzolo2-v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'vendor/chart.umd.min.js',
   'js/app.js', 'js/util.js', 'js/store.js', 'js/categorize.js', 'js/crypto.js', 'js/cloud.js', 'js/auth-ui.js', 'js/firebase-config.js', 'vendor/firebase.js', 'js/insights.js', 'js/charts.js', 'js/ui.js', 'js/forms.js', 'js/views.js',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];

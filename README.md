@@ -59,7 +59,7 @@ Note:
 - Sincronizzazione in tempo reale: una spesa aggiunta dal telefono compare sul PC in pochi secondi.
 - **PIN dimenticato**: i dati nel cloud non sono recuperabili da nessuno. Si può solo ricominciare da zero.
 - All’uscita dall’account, la copia locale viene cancellata dal dispositivo.
-- Nell’**APK** l’accesso con Google non è disponibile (Google blocca il login nelle WebView). Lì si usa email e password, oppure la versione web installata da Chrome.
+- Nell’**APK** l’accesso con Google non è disponibile, perché Google blocca il login nelle WebView. Per questo chi entra con Google deve creare subito una password: nell’APK userà la sua email Google e quella password, ritrovando lo stesso account e gli stessi dati.
 
 ## 5) Analisi AI (facoltativa e gratuita)
 - **Google Gemini**: su <https://aistudio.google.com> premi *Get API key*. Nell’app vai in *Impostazioni → Analisi AI*, scegli “Google Gemini” e indica il modello `gemini-2.5-flash` (o quello più recente disponibile).
